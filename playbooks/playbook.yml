@@ -1,0 +1,12 @@
+---
+- name: Simple connectivity/output test
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Show target hostname
+      command: hostname
+      register: host_name
+
+    - name: Print command output
+      debug:
+        msg: "Host says: {{ host_name.stdout }}"
